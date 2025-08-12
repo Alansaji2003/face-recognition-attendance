@@ -1,0 +1,14 @@
+# Example Labels File
+# This is a DEMO file with fake names
+# Keep your real labels.txt file in a private directory outside the repository
+
+0 Demo_Person_1
+1 Sample_User_2
+2 Test_Subject_3
+4 Example_Student_4
+5 Mock_Employee_5
+
+# Format: ID FAKE_NAME
+# - Use underscores instead of spaces
+# - Never use real names in files committed to version control
+# - Keep actual labels.txt with real names in private directory
