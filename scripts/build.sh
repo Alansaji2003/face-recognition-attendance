@@ -89,21 +89,40 @@ build_cpp() {
         print_status "Using direct compilation (CMake not found)..."
         
         if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-            # Linux
+            # Linux - compile main recognition system
             g++ -std=c++17 -O3 src/cpp/recognize.cpp \
                 $(pkg-config --cflags --libs opencv4 || pkg-config --cflags --libs opencv) \
                 -o build/bin/recognize
+            
+            # Compile training scripts
+            g++ -std=c++17 -O3 scripts/train_model.cpp \
+                $(pkg-config --cflags --libs opencv4 || pkg-config --cflags --libs opencv) \
+                -o build/bin/train_model
+            
+            g++ -std=c++17 -O3 scripts/resize_images.cpp \
+                $(pkg-config --cflags --libs opencv4 || pkg-config --cflags --libs opencv) \
+                -o build/bin/resize_images
+                
         elif [[ "$OSTYPE" == "darwin"* ]]; then
-            # macOS
+            # macOS - compile main recognition system
             clang++ -std=c++17 -O3 src/cpp/recognize.cpp \
                 $(pkg-config --cflags --libs opencv4 || pkg-config --cflags --libs opencv) \
                 -o build/bin/recognize
+            
+            # Compile training scripts
+            clang++ -std=c++17 -O3 scripts/train_model.cpp \
+                $(pkg-config --cflags --libs opencv4 || pkg-config --cflags --libs opencv) \
+                -o build/bin/train_model
+            
+            clang++ -std=c++17 -O3 scripts/resize_images.cpp \
+                $(pkg-config --cflags --libs opencv4 || pkg-config --cflags --libs opencv) \
+                -o build/bin/resize_images
         else
             print_error "Unsupported OS for automatic compilation. Please use CMake or compile manually."
             return 1
         fi
         
-        print_status "C++ component built successfully."
+        print_status "C++ component and training scripts built successfully."
     fi
 }
 
@@ -162,14 +181,15 @@ main() {
     
     print_status "✅ Build completed successfully!"
     echo ""
-    print_status "To run the system:"
-    print_status "  Standalone C++: ./build/bin/recognize --standalone"
-    print_status "  Java GUI: cd build/bin && java AttendanceTakerUI"
+    print_status "To use the system:"
+    print_status "  1. Preprocess images: ./build/bin/resize_images raw_photos processed_dataset"
+    print_status "  2. Train model: ./build/bin/train_model processed_dataset models/face_model.xml models/labels.txt"
+    print_status "  3. Run recognition: ./build/bin/recognize --standalone"
+    print_status "  4. Or use Java GUI: cd build/bin && java AttendanceTakerUI"
     echo ""
-    print_warning "Make sure you have the required model files:"
-    print_warning "  - haarcascade_frontalface_default.xml"
-    print_warning "  - face_model.xml"
-    print_warning "  - labels.txt"
+    print_warning "Required files (download separately):"
+    print_warning "  - haarcascade_frontalface_default.xml (from OpenCV repository)"
+    print_warning "  - Your own training dataset (keep private!)"
 }
 
 # Run main function

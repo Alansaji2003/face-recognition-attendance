@@ -11,14 +11,18 @@ find_package(OpenCV REQUIRED)
 # Include directories
 include_directories(${OpenCV_INCLUDE_DIRS})
 
-# Add executable
+# Add executables
 add_executable(recognize src/cpp/recognize.cpp)
+add_executable(train_model scripts/train_model.cpp)
+add_executable(resize_images scripts/resize_images.cpp)
 
 # Link libraries
 target_link_libraries(recognize ${OpenCV_LIBS})
+target_link_libraries(train_model ${OpenCV_LIBS})
+target_link_libraries(resize_images ${OpenCV_LIBS})
 
 # Set output directory
-set_target_properties(recognize PROPERTIES
+set_target_properties(recognize train_model resize_images PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
 )
 

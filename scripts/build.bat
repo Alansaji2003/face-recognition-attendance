@@ -57,19 +57,40 @@ if not exist "%OPENCV_LIB%" (
     exit /b 1
 )
 
-REM Compile C++ code
+REM Compile main recognition system
 cl src\cpp\recognize.cpp /std:c++17 /I"%OPENCV_INCLUDE%" /EHsc /Fe:build\bin\recognize.exe ^
    /link /LIBPATH:"%OPENCV_LIB%" ^
    opencv_world4*d.lib opencv_face4*d.lib
 
 if %errorlevel% neq 0 (
-    echo [ERROR] C++ compilation failed!
+    echo [ERROR] Main recognition system compilation failed!
     echo Make sure OpenCV is properly installed and paths are correct.
     pause
     exit /b 1
 )
 
-echo [INFO] C++ component built successfully.
+REM Compile training scripts
+cl scripts\train_model.cpp /std:c++17 /I"%OPENCV_INCLUDE%" /EHsc /Fe:build\bin\train_model.exe ^
+   /link /LIBPATH:"%OPENCV_LIB%" ^
+   opencv_world4*d.lib opencv_face4*d.lib
+
+if %errorlevel% neq 0 (
+    echo [ERROR] Training script compilation failed!
+    pause
+    exit /b 1
+)
+
+cl scripts\resize_images.cpp /std:c++17 /I"%OPENCV_INCLUDE%" /EHsc /Fe:build\bin\resize_images.exe ^
+   /link /LIBPATH:"%OPENCV_LIB%" ^
+   opencv_world4*d.lib opencv_face4*d.lib
+
+if %errorlevel% neq 0 (
+    echo [ERROR] Image preprocessing script compilation failed!
+    pause
+    exit /b 1
+)
+
+echo [INFO] C++ component and training scripts built successfully.
 
 REM Build Java component
 echo [INFO] Building Java component...
@@ -111,14 +132,15 @@ echo [INFO] Files copied successfully.
 echo.
 echo ✅ Build completed successfully!
 echo.
-echo To run the system:
-echo   Standalone C++: build\bin\recognize.exe --standalone
-echo   Java GUI: cd build\bin ^&^& java AttendanceTakerUI
+echo To use the system:
+echo   1. Preprocess images: build\bin\resize_images.exe raw_photos processed_dataset
+echo   2. Train model: build\bin\train_model.exe processed_dataset models\face_model.xml models\labels.txt
+echo   3. Run recognition: build\bin\recognize.exe --standalone
+echo   4. Or use Java GUI: cd build\bin ^&^& java AttendanceTakerUI
 echo.
-echo Make sure you have the required model files:
-echo   - haarcascade_frontalface_default.xml
-echo   - face_model.xml  
-echo   - labels.txt
+echo Required files (download separately):
+echo   - haarcascade_frontalface_default.xml (from OpenCV repository)
+echo   - Your own training dataset (keep private!)
 echo.
 
 pause

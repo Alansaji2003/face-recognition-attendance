@@ -5,6 +5,7 @@ A real-time face recognition attendance system built with C++ (OpenCV) and Java 
 ## 🚀 Features
 
 - **Real-time Face Recognition** - Uses OpenCV's LBPH face recognizer
+- **Complete Training Pipeline** - Scripts for image preprocessing and model training
 - **Automatic Attendance Tracking** - Prevents duplicate entries per day
 - **Late Arrival Detection** - Automatically flags arrivals after 9:00 AM
 - **Dual Interface** - Java GUI and C++ standalone modes
@@ -14,6 +15,7 @@ A real-time face recognition attendance system built with C++ (OpenCV) and Java 
 - **Daily Reports** - Automated attendance report generation
 - **Statistics Dashboard** - View attendance patterns and counts
 - **Privacy-First Design** - Keeps personal data separate from source code
+- **Data Augmentation** - Automatic image enhancement and augmentation for better training
 
 ## 🔒 Privacy & Security
 
@@ -90,7 +92,30 @@ javac -cp . AttendanceTakerUI.java
 
 ## 🎯 Usage
 
-### Standalone C++ Mode
+### Step 1: Prepare Training Data
+```bash
+# Organize your photos
+raw_photos/
+├── person1/
+│   ├── photo1.jpg
+│   └── photo2.jpg
+├── person2/
+│   └── ...
+```
+
+### Step 2: Preprocess Images
+```bash
+./build/bin/resize_images raw_photos processed_dataset --size 200x200 --augment 3
+```
+
+### Step 3: Train Model
+```bash
+./build/bin/train_model processed_dataset models/face_model.xml models/labels.txt
+```
+
+### Step 4: Run Recognition System
+
+#### Standalone C++ Mode
 ```bash
 ./recognize --standalone
 # Interactive mode with keyboard controls:
@@ -99,7 +124,7 @@ javac -cp . AttendanceTakerUI.java
 # ESC - Exit
 ```
 
-### Java GUI Mode
+#### Java GUI Mode
 ```bash
 java AttendanceTakerUI
 # Click "Start Recognition" to begin
@@ -130,8 +155,11 @@ face-recognition-attendance/
 │   ├── API.md
 │   └── CONTRIBUTING.md
 ├── scripts/
-│   ├── build.sh                   # Build automation
-│   └── train_model.py             # Model training script
+│   ├── build.sh                   # Build automation (Linux/macOS)
+│   ├── build.bat                  # Build automation (Windows)
+│   ├── train_model.cpp            # Model training script
+│   ├── resize_images.cpp          # Image preprocessing script
+│   └── README.md                  # Training scripts documentation
 ├── .gitignore
 ├── CMakeLists.txt
 ├── LICENSE
