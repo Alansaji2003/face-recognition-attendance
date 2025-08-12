@@ -57,7 +57,7 @@ brew install openjdk@11
 
 ### 3. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/face-recognition-attendance.git
+git clone https://github.com/Alansaji2003/face-recognition-attendance.git
 cd face-recognition-attendance
 ```
 
@@ -307,7 +307,7 @@ After successful setup:
 If you encounter issues:
 
 1. Check the [Troubleshooting](#-troubleshooting) section
-2. Search existing [GitHub Issues](https://github.com/yourusername/face-recognition-attendance/issues)
+2. Search existing [GitHub Issues](https://github.com/Alansaji2003/face-recognition-attendance/issues)
 3. Create a new issue with:
    - Your OS and versions
    - Complete error messages

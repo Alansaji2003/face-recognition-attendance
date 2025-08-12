@@ -46,7 +46,7 @@ A real-time face recognition attendance system built with C++ (OpenCV) and Java 
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/face-recognition-attendance.git
+git clone https://github.com/Alansaji2003/face-recognition-attendance.git
 cd face-recognition-attendance
 ```
 
@@ -252,7 +252,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👥 Authors
 
-- **Your Name** - *Initial work* - [YourGitHub](https://github.com/yourusername)
+- **Alan Saji** - *Initial work* - [Alansaji2003](https://github.com/Alansaji2003)
 
 ## 🙏 Acknowledgments
 

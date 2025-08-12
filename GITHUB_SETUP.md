@@ -66,7 +66,7 @@ git commit -m "Initial commit: Face recognition attendance system
 ### 3. Connect to GitHub
 ```bash
 # Add remote origin (replace with your GitHub username)
-git remote add origin https://github.com/yourusername/face-recognition-attendance.git
+git remote add origin https://github.com/Alansaji2003/face-recognition-attendance.git
 
 # Push to GitHub
 git branch -M main
@@ -180,7 +180,7 @@ Consider adding `CODE_OF_CONDUCT.md`
 ### Badges to Add
 Add these badges to your README.md:
 ```markdown
-![Build Status](https://github.com/yourusername/face-recognition-attendance/workflows/CI/badge.svg)
+![Build Status](https://github.com/Alansaji2003/face-recognition-attendance/workflows/CI/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green.svg)
 ![Java](https://img.shields.io/badge/Java-8+-orange.svg)

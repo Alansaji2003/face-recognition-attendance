@@ -21,7 +21,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 #### 1. Fork and Clone
 ```bash
-git clone https://github.com/yourusername/face-recognition-attendance.git
+git clone https://github.com/Alansaji2003/face-recognition-attendance.git
 cd face-recognition-attendance
 ```
 
@@ -237,7 +237,7 @@ java AttendanceTakerUI
 
 - **Issues**: Use GitHub issues for bugs and questions
 - **Discussions**: Use GitHub discussions for general questions
-- **Email**: [your-email] for security issues
+- **Email**: Contact via GitHub issues for security concerns
 
 ## 🏆 Recognition
 
